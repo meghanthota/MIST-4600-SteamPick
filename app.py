@@ -42,11 +42,15 @@ def longest_playtime(games):
     )[["name", "avg_playtime_hours"]].head(5)
 
 
+
 def highest_rated(games):
-    reviewed = games[games["num_reviews_total"] >= 1000]
-    return reviewed.sort_values(
-        "pct_pos_total", ascending=False
-    )[["name", "pct_pos_total", "num_reviews_total"]].head(5)
+    rated = games.sort_values(
+        ["pct_pos_total", "num_reviews_total"],
+        ascending=[False, False]
+    )
+
+    return rated[["name", "pct_pos_total", "num_reviews_total"]].head(5)
+
 
 
 # -----------------------------
@@ -61,13 +65,13 @@ class SteamPick:
         ranked = self.games.copy()
 
         ranked["popularity_rank"] = ranked["peak_ccu"].rank(
-            ascending=False, pct=True
+            ascending=False
         )
         ranked["playtime_rank"] = ranked["avg_playtime_hours"].rank(
-            ascending=False, pct=True
+            ascending=False
         )
         ranked["rating_rank"] = ranked["pct_pos_total"].rank(
-            ascending=False, pct=True
+            ascending=False
         )
 
         ranked["score"] = (
