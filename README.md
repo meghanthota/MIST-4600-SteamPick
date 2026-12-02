@@ -136,6 +136,7 @@ The class dataset was collected in March 2025, so the analysis reflects historic
 - **SciPy:** Calculating the correlation between popularity and ratings
 - **Google Colab:** Writing and running the notebook
 - **GitHub:** Storing the project code, dataset, and documentation
+- **Streamlit:** Building and deploying the interactive web app
 
 ## AI Use Disclosure
 
@@ -143,4 +144,4 @@ I used ChatGPT to help troubleshoot my code, explore ranking methods, understand
 
 For the Streamlit version, I used AI to assist with the coding, website layout, styling, interactive features, and deployment process.
 
-I independently worked on the original code writing in Colab that was then uploaded to GitHub and modified any edits or improvements ChatGPT made after checking for accuracy and relevance. I understand the code that is written and feel confident in explaining it's correlation to my app.
+I independently worked on the original code in Colab before uploading it to GitHub. I reviewed and modified the suggested improvements from ChatGPT after checking them for accuracy and relevance. I understand the notebook code and feel confident explaining how each part contributes to my app.
