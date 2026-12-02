@@ -1,5 +1,5 @@
 
-# StreamPick: Game Recommendation Tool
+# SteamPick: Game Recommendation Tool
 
 A Python tool that helps Twitch and YouTube streamers choose which Steam games to play next.
 
@@ -13,13 +13,13 @@ Try the interactive version of SteamPick:
 
 ## Problem
 
-StreamPick helps Twitch and YouTube streamers decide which Steam games to play next by comparing game popularity, average playtime, and player ratings.
+SteamPick helps Twitch and YouTube streamers decide which Steam games to play next by comparing game popularity, average playtime, and player ratings.
 
 With so many games available, streamers need a way to narrow down their choices using data rather than relying on popularity alone.
 
 ## What it does
 
-StreamPick analyzes 1,000 Steam games using pandas and answers three questions:
+SteamPick analyzes 1,000 Steam games using pandas and answers three questions:
 
 | # | Sub-question | How the app answers it |
 |---|---|---|
@@ -27,18 +27,19 @@ StreamPick analyzes 1,000 Steam games using pandas and answers three questions:
 | 2 | Which games have the longest average playtime? | Sorts games by average hours played per player to find games with strong staying power. |
 | 3 | Which games have the highest positive review percentages, and how do ratings relate to popularity? | Finds the five highest-rated games with at least 1,000 reviews and uses SciPy to measure the relationship between ratings and popularity. |
 
-The `StreamPick` class combines all three factors into a ranking system. Each game receives a rank for popularity, playtime, and ratings. These ranks are added together, and the five games with the lowest combined scores are recommended.
+The app uses SciPy to examine the relationship between popularity and player ratings and the `SteamPick` class to combine all three factors into a ranking system. Each game receives a rank for popularity, playtime, and ratings. These ranks are added together, and the five games with the lowest combined scores are recommended.
 
 The goal is to help streamers consider multiple factors when deciding what to play.
 
 ## How to run it
 
-1. Open `SteamPick.ipynb` from this repository in Google Colab.
-2. Make sure you have an internet connection. The notebook automatically loads `steam_games.csv` from this GitHub repository.
-3. Select **Runtime → Run all**.
-4. Review the results for each question and the final recommendations.
+1. Open `SteamPick.ipynb` in Google Colab.
+2. Select Runtime → Run all.
+3. View the results for each question and the final game recommendations.
 
-The notebook uses Python, pandas, and SciPy. No API key is required.
+The notebook loads `steam_games.csv` directly from this GitHub repository. No manual data upload or API key is required.
+
+You can also try the live web app here: [SteamPick](https://steampick.streamlit.app/)
 
 ## Example output
 
@@ -102,9 +103,9 @@ This shows almost no monotonic relationship between popularity and positive play
 
 For streamers, this suggests that a popular game is not necessarily highly rated. Both factors are worth considering when choosing what to play.
 
-### Final StreamPick Recommendations
+### Final SteamPick Recommendations
 
-After combining popularity, average playtime, and player ratings, StreamPick recommends:
+After combining popularity, average playtime, and player ratings, SteamPick recommends:
 
 | Rank | Recommended game |
 |---|---|
@@ -137,3 +138,9 @@ The class dataset was collected in March 2025, so the analysis reflects historic
 - **GitHub:** Storing the project code, dataset, and documentation
 
 ## AI Use Disclosure
+
+I used ChatGPT to help troubleshoot my code, explore ranking methods, understand the SciPy correlation analysis, and check the accuracy of my results. I also used it to help format my README better.
+
+For the Streamlit version, I used AI to assist with the coding, website layout, styling, interactive features, and deployment process.
+
+I independently worked on the original code writing in Colab that was then uploaded to GitHub and modified any edits or improvements ChatGPT made after checking for accuracy and relevance. I understand the code that is written and feel confident in explaining it's correlation to my app.
