@@ -25,7 +25,7 @@ SteamPick analyzes 1,000 Steam games using pandas and answers three questions:
 |---|---|---|
 | 1 | Which games have the highest peak concurrent players? | Sorts games by peak concurrent player count to find the five most popular games. |
 | 2 | Which games have the longest average playtime? | Sorts games by average hours played per player to find games with strong staying power. |
-| 3 | Which games have the highest positive review percentages, and how do ratings relate to popularity? | Finds the five highest-rated games with at least 1,000 reviews and uses SciPy to measure the relationship between ratings and popularity. |
+| 3 | Which games have the highest positive review percentages, and how do ratings relate to popularity? | Finds the five highest-rated games, uses total review count to break ties, and uses SciPy to measure the relationship between ratings and popularity.
 
 The app uses SciPy to examine the relationship between popularity and player ratings and the `SteamPick` class to combine all three factors into a ranking system. Each game receives a rank for popularity, playtime, and ratings. These ranks are added together, and the five games with the lowest combined scores are recommended.
 
@@ -79,19 +79,19 @@ Games with longer average playtime may provide opportunities for recurring strea
 
 ### Question 3: Which games have the highest positive review percentages?
 
-Top five games by positive reviews, requiring at least 1,000 reviews:
+Top five games by positive review percentage, using total review count to break ties:
 
 | Game | Positive reviews | Total reviews |
 |---|---:|---:|
 | HoloCure - Save the Fans! | 99% | 37,057 |
-| Cats Hidden in Paris | 98% | 17,041 |
-| VPet-Simulator | 98% | 45,250 |
-| Split Fiction | 98% | 17,370 |
-| OneShot | 98% | 46,183 |
+| Stardew Valley | 98% | 733,626 |
+| People Playground | 98% | 258,453 |
+| Hades | 98% | 255,511 |
+| Vampire Survivors | 98% | 234,756 |
 
 **Finding:** HoloCure - Save the Fans! had the highest positive review percentage at 99%.
 
-Requiring at least 1,000 reviews helps avoid ranking games highly based on only a few reviews.
+When games have the same positive review percentage, total review count is used to determine which game ranks higher.
 
 ### Additional Analysis: SciPy
 
